@@ -1,0 +1,45 @@
+import { Router } from "express";
+import {
+    createAchievement,
+    createActivity,
+    createExtracurricular,
+    createGalleryItem,
+    createPromotion,
+    getAboutContent,
+    getAchievements,
+    getActivities,
+    getBannerContent,
+    getExtracurriculars,
+    getGallery,
+    getHomeContent,
+    getPromotions,
+    upsertAboutContent,
+    upsertBannerContent
+} from "../controllers/content.controller";
+
+const router = Router();
+
+router.get("/home", getHomeContent);
+
+router.get("/banner", getBannerContent);
+router.post("/banner", upsertBannerContent);
+
+router.get("/promotions", getPromotions);
+router.post("/promotions", createPromotion);
+
+router.get("/gallery", getGallery);
+router.post("/gallery", createGalleryItem);
+
+router.get("/activities", getActivities);
+router.post("/activities", createActivity);
+
+router.get("/achievements", getAchievements);
+router.post("/achievements", createAchievement);
+
+router.get("/about", getAboutContent);
+router.post("/about", upsertAboutContent);
+
+router.get("/extracurriculars", getExtracurriculars);
+router.post("/extracurriculars", createExtracurricular);
+
+export default router;

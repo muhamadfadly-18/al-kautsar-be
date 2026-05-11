@@ -1,0 +1,1 @@
+ALTER TABLE "achievement_items" ALTER COLUMN "img" SET DATA TYPE text;

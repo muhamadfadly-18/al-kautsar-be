@@ -1,0 +1,14 @@
+import { Router } from "express";
+import bannerRoutes from "./banner.routes";
+import kegiatanRoutes from "./kegiatan.routes";
+import authRoutes from "./auth.routes";
+import contentRoutes from "./content.routes";
+
+const router = Router();
+
+router.use("/auth", authRoutes);
+router.use("/banners", bannerRoutes);
+router.use("/kegiatan", kegiatanRoutes);
+router.use("content", contentRoutes);
+
+export default router;
